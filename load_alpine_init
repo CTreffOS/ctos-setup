@@ -1,0 +1,23 @@
+#!/bin/sh
+
+mkdir -p /alpine /dev /proc /sys
+
+# extract alpine
+mount -t tmpfs tmpfs /alpine
+tar -C alpine -xf alpine_root.tar.gz
+rm alpine_root.tar.gz
+
+# mount important stuff for alpine
+mount -t devtmpfs devtmpfs /alpine/dev
+mount -t proc none /alpine/proc
+mount -t sysfs none /alpine/sys
+
+# mount module folder
+mkdir -p /alpine/lib/modules
+mount --bind /lib/modules/ /alpine/lib/modules
+
+chroot /alpine busybox depmod -a
+
+exec /bin/sh
+
+exec chroot /alpine /bin/sh
