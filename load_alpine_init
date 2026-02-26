@@ -16,8 +16,8 @@ mount -t sysfs none /alpine/sys
 mkdir -p /alpine/lib/modules
 mount --bind /lib/modules/ /alpine/lib/modules
 
-chroot /alpine busybox depmod -a
+mv inner_init /alpine/init
 
 /bin/sh
 
-exec chroot /alpine /bin/sh
+exec chroot /alpine /init

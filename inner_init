@@ -1,0 +1,12 @@
+#!/bin/sh
+
+echo "run depmod"
+depmod -a
+
+echo "load modules"
+sh /lib/modules/6.12.21-061221-generic/modules.list
+
+echo "start dhcpcd"
+dhcpcd &
+
+/bin/sh
