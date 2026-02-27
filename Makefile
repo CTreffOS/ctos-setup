@@ -32,8 +32,7 @@ initramfs/modules/lib/modules:
 	mkdir -p initramfs/lib/
 	./addModules.sh modules/lib/modules/6.12.21-061221-generic/kernel/ initramfs/lib/modules/6.12.21-061221-generic/kernel/
 	cp modules/lib/modules/6.12.21-061221-generic/modules.* initramfs/lib/modules/6.12.21-061221-generic/
-	find initramfs/lib/modules/6.12.21-061221-generic/ -name '*.ko' > initramfs/lib/modules/6.12.21-061221-generic/modules.list
-	sed -i 's/^initramfs/insmod /' initramfs/lib/modules/6.12.21-061221-generic/modules.list
+	sed -i 's#^#/sbin/insmod /lib/modules/6.12.21-061221-generic/#' initramfs/lib/modules/6.12.21-061221-generic/modules.order
 
 initramfs/inner_init: inner_init
 	cp -a $^ $@

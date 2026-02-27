@@ -78,8 +78,8 @@ for m in $modules; do
     if [[ "$m" == */* ]]; then
         echo mkdir -p "${modules_target}$(dirname "${m}")"
         mkdir -p "${modules_target}$(dirname "${m}")"
-        echo cp -a "${modules_base}${m}" "${modules_target}"
-        cp -a "${modules_base}${m}" "${modules_target}"
+        echo cp -a "${modules_base}${m}" "${modules_target}$(dirname "${m}")"
+        cp -a "${modules_base}${m}" "${modules_target}$(dirname "${m}")"
     else
         echo find "${modules_base}" -name "${m}.ko*" -exec cp {} "${modules_target}" \;
         find "${modules_base}" -name "${m}.ko*" -exec cp {} "${modules_target}" \;

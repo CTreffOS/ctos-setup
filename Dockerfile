@@ -1,10 +1,12 @@
 FROM alpine:latest
 
 RUN apk add --no-cache \
+	bash \
 	curl \
 	dhcpcd \
 	htop \
-	pciutils \
+	lsblk \
 	openssh \
+	pciutils \
 	udev \
 	zstd
