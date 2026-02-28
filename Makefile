@@ -29,10 +29,7 @@ initramfs/alpine_root.tar.gz: alpine_root.tar initramfs/
 
 # add modules
 initramfs/modules/lib/modules:
-	mkdir -p initramfs/lib/
-	./addModules.sh modules/lib/modules/6.12.21-061221-generic/kernel/ initramfs/lib/modules/6.12.21-061221-generic/kernel/
-	cp modules/lib/modules/6.12.21-061221-generic/modules.* initramfs/lib/modules/6.12.21-061221-generic/
-	sed -i 's#^#/sbin/insmod /lib/modules/6.12.21-061221-generic/#' initramfs/lib/modules/6.12.21-061221-generic/modules.order
+	./addModules.sh modules/lib/modules/6.12.21-061221-generic/ initramfs/lib/modules/6.12.21-061221-generic/
 
 initramfs/inner_init: inner_init
 	cp -a $^ $@

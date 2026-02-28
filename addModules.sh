@@ -72,16 +72,44 @@ modules="$modules mediatek-drm pwm-mtk-disp anx7625 parade_ps8640 msm"
 modules="$modules pwm_imx27 nwl-dsi ti-sn65dsi86 imx-dcss"
 modules="$modules mux-mmio mxsfb"
 
-mkdir -p $(dirname "${modules_target}")
+mkdir -p $(dirname "${modules_target}/kernel")
 
 for m in $modules; do
     if [[ "$m" == */* ]]; then
-        echo mkdir -p "${modules_target}$(dirname "${m}")"
-        mkdir -p "${modules_target}$(dirname "${m}")"
-        echo cp -a "${modules_base}${m}" "${modules_target}$(dirname "${m}")"
-        cp -a "${modules_base}${m}" "${modules_target}$(dirname "${m}")"
+        mkdir -p "${modules_target}kernel/$(dirname "${m}")"
+        cp -va "${modules_base}kernel/${m}" "${modules_target}kernel/$(dirname "${m}")"
     else
-        echo find "${modules_base}" -name "${m}.ko*" -exec cp {} "${modules_target}" \;
-        find "${modules_base}" -name "${m}.ko*" -exec cp {} "${modules_target}" \;
+        find "${modules_base}kernel/" -name "${m}.ko*" -exec cp -v {} "${modules_target}kernel/" \;
     fi
 done
+
+# copy modules.*
+cp -v "${modules_base}"/modules.* "${modules_target}"
+
+export modules_target
+
+
+# remove modules from modules.order that are not present
+python3 << EOF 3< <(find "${modules_target}" -name '*.ko*' -print)
+import os
+
+out = ""
+while True:
+    part = os.read(3, 1024).decode("utf-8")
+    if not part:
+        break
+    out += part
+
+modules_target = os.getenv("modules_target", None)
+
+allowed = [o[len(modules_target):].strip() for o in out.split("\n")]
+with open(modules_target + "modules.order") as input:
+    with open(modules_target + "modules_load.sh", "w") as output:
+        lines = input.readlines()
+        for line in lines:
+            line = line.strip()
+            for check in allowed:
+                if check.startswith(line):
+                    output.write("/sbin/insmod /lib/modules/6.12.21-061221-generic/" + line + "\n")
+                    break
+EOF

@@ -4,7 +4,7 @@ echo "run depmod"
 depmod -a
 
 echo "load modules"
-sh /lib/modules/$(uname -r)/modules.order
+sh /lib/modules/$(uname -r)/modules_load.sh
 
 echo "start dhcpcd"
 dhcpcd &
@@ -24,7 +24,7 @@ export IMAGE_URL
 
 block_devices=$(lsblk /dev/sd* /dev/vd* /dev/nv* -o NAME,SIZE,TYPE,SUBSYSTEMS | grep -v -e :usb: -e NAME | grep -e disk | cut -d " " -f 1)
 block_devices_count=$(echo "$block_devices" | wc -l)
-if [ "$block_devices_count" -ne 1 ]; then
+if [ "$block_devices_count" -ne 1 ] || [ "$block_devices" == "" ]; then
     echo "could not find specific block device"
     lsblk
     read -p "enter block device: " block_devices
