@@ -1,4 +1,4 @@
 #!/bin/sh
-echo "Hello World!"
+echo "Welcome $(hostname)!"
 
-sleep 10
+/bin/sh
