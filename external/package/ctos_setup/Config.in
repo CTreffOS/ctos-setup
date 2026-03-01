@@ -1,0 +1,5 @@
+config BR2_PACKAGE_CTOS_SETUP
+        depends on BR2_PACKAGE_BUSYBOX
+        bool "ctos_setup"
+        help
+          A simple script which can do stuff after startup :P

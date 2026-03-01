@@ -1,0 +1,25 @@
+#!/bin/sh
+#
+# Hello!
+#
+
+case "$1" in
+  start)
+    echo "Starting setup..."
+    /sbin/setsid /sbin/cttyhack /usr/bin/setup.sh # https://www.busybox.net/FAQ.html#job_control
+    if [ $? -eq 0 ]; then
+      # be default we are done here
+      poweroff
+    else
+      echo "Unclean return code! Cooldown..."
+      sleep 10
+      echo "Rebooting..."
+      reboot
+    fi
+    ;;
+  *)
+    echo $"Usage: $0 start"
+    exit 1
+esac
+
+exit $?
