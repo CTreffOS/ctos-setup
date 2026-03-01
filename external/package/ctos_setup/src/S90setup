@@ -6,7 +6,7 @@
 case "$1" in
   start)
     echo "Starting setup..."
-    /sbin/setsid /sbin/cttyhack /usr/bin/setup.sh # https://www.busybox.net/FAQ.html#job_control
+    /bin/setsid /bin/cttyhack /usr/bin/setup.sh # https://www.busybox.net/FAQ.html#job_control
     if [ $? -eq 0 ]; then
       # be default we are done here
       poweroff
