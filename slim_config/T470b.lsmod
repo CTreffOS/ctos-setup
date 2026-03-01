@@ -1,0 +1,155 @@
+Module                  Size  Used by
+exfat                 106496  1
+ext4                 1142784  1
+mbcache                16384  1 ext4
+jbd2                  200704  1 ext4
+crc32c_generic         12288  0
+snd_sof_pci_intel_skl    24576  0
+snd_sof_intel_hda_generic    36864  1 snd_sof_pci_intel_skl
+soundwire_intel        73728  1 snd_sof_intel_hda_generic
+soundwire_generic_allocation    12288  1 soundwire_intel
+soundwire_cadence      45056  1 soundwire_intel
+snd_sof_intel_hda_common   184320  2 snd_sof_intel_hda_generic,snd_sof_pci_intel_skl
+snd_soc_hdac_hda       28672  1 snd_sof_intel_hda_common
+snd_sof_intel_hda_mlink    36864  3 soundwire_intel,snd_sof_intel_hda_common,snd_sof_intel_hda_generic
+snd_sof_intel_hda      24576  2 snd_sof_intel_hda_common,snd_sof_intel_hda_generic
+snd_sof_pci            24576  2 snd_sof_intel_hda_generic,snd_sof_pci_intel_skl
+snd_sof_xtensa_dsp     16384  1 snd_sof_intel_hda_generic
+snd_sof               393216  5 snd_sof_pci,snd_sof_intel_hda_common,snd_sof_intel_hda_generic,snd_sof_intel_hda,snd_sof_pci_intel_skl
+snd_hda_codec_hdmi     98304  1
+snd_sof_utils          16384  1 snd_sof
+snd_soc_acpi_intel_match   126976  2 snd_sof_intel_hda_generic,snd_sof_pci_intel_skl
+snd_soc_acpi           16384  2 snd_soc_acpi_intel_match,snd_sof_intel_hda_generic
+soundwire_bus         126976  3 soundwire_intel,soundwire_generic_allocation,soundwire_cadence
+snd_soc_avs           212992  0
+intel_rapl_msr         20480  0
+intel_rapl_common      53248  1 intel_rapl_msr
+intel_pmc_core_pltdrv    12288  0
+btusb                  81920  0
+snd_hda_codec_realtek   217088  1
+intel_pmc_core        122880  0
+snd_soc_hda_codec      24576  1 snd_soc_avs
+btrtl                  32768  1 btusb
+btintel                69632  1 btusb
+intel_vsec             20480  1 intel_pmc_core
+snd_hda_codec_generic   114688  1 snd_hda_codec_realtek
+btbcm                  24576  1 btusb
+btmtk                  32768  1 btusb
+snd_hda_scodec_component    20480  1 snd_hda_codec_realtek
+snd_hda_ext_core       36864  6 snd_soc_avs,snd_soc_hda_codec,snd_sof_intel_hda_common,snd_soc_hdac_hda,snd_sof_intel_hda_mlink,snd_sof_intel_hda
+pmt_telemetry          16384  1 intel_pmc_core
+pmt_class              16384  1 pmt_telemetry
+bluetooth            1085440  6 btrtl,btmtk,btintel,btbcm,btusb
+uvcvideo              155648  0
+snd_soc_core          421888  6 snd_soc_avs,snd_soc_hda_codec,soundwire_intel,snd_sof,snd_sof_intel_hda_common,snd_soc_hdac_hda
+x86_pkg_temp_thermal    16384  0
+videobuf2_vmalloc      20480  1 uvcvideo
+uvc                    12288  1 uvcvideo
+intel_powerclamp       16384  0
+videobuf2_memops       16384  1 videobuf2_vmalloc
+videobuf2_v4l2         36864  1 uvcvideo
+coretemp               16384  0
+videodev              368640  2 videobuf2_v4l2,uvcvideo
+crct10dif_pclmul       12288  1
+crc32_pclmul           12288  0
+snd_compress           28672  2 snd_soc_avs,snd_soc_core
+crc32c_intel           16384  2
+uas                    32768  0
+videobuf2_common       81920  4 videobuf2_vmalloc,videobuf2_v4l2,uvcvideo,videobuf2_memops
+ghash_clmulni_intel    16384  0
+snd_pcm_dmaengine      16384  1 snd_soc_core
+snd_hda_intel          61440  0
+ecdh_generic           16384  1 bluetooth
+joydev                 24576  0
+usb_storage            94208  2 uas
+mc                     94208  4 videodev,videobuf2_v4l2,uvcvideo,videobuf2_common
+crc16                  12288  2 bluetooth,ext4
+snd_intel_dspcfg       40960  5 snd_soc_avs,snd_hda_intel,snd_sof,snd_sof_intel_hda_common,snd_sof_intel_hda_generic
+sd_mod                 81920  2
+sha512_ssse3           53248  1
+iTCO_wdt               16384  0
+snd_intel_sdw_acpi     16384  2 snd_intel_dspcfg,snd_sof_intel_hda_generic
+intel_pmc_bxt          16384  1 iTCO_wdt
+sg                     45056  0
+mei_wdt                12288  0
+i915                 4382720  2
+snd_ctl_led            24576  0
+ee1004                 16384  0
+iTCO_vendor_support    12288  1 iTCO_wdt
+watchdog               49152  2 iTCO_wdt,mei_wdt
+mei_hdcp               28672  0
+snd_hda_codec         217088  8 snd_hda_codec_generic,snd_soc_avs,snd_hda_codec_hdmi,snd_soc_hda_codec,snd_hda_intel,snd_hda_codec_realtek,snd_soc_hdac_hda,snd_sof_intel_hda
+intel_xhci_usb_role_switch    12288  0
+mei_pxp                16384  0
+sha256_ssse3           32768  0
+snd_hda_core          143360  11 snd_hda_codec_generic,snd_soc_avs,snd_hda_codec_hdmi,snd_soc_hda_codec,snd_hda_intel,snd_hda_ext_core,snd_hda_codec,snd_hda_codec_realtek,snd_sof_intel_hda_common,snd_soc_hdac_hda,snd_sof_intel_hda
+think_lmi              36864  0
+thinkpad_acpi         163840  0
+wmi_bmof               12288  0
+sha1_ssse3             32768  0
+ahci                   49152  1
+firmware_attributes_class    12288  1 think_lmi
+intel_wmi_thunderbolt    16384  0
+drm_buddy              24576  1 i915
+libahci                61440  1 ahci
+nvram                  16384  1 thinkpad_acpi
+rapl                   20480  0
+snd_hwdep              20480  1 snd_hda_codec
+iwlwifi               581632  0
+drm_display_helper    274432  1 i915
+intel_cstate           20480  0
+snd_pcm               188416  13 snd_soc_avs,snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec,soundwire_intel,snd_sof,snd_sof_intel_hda_common,snd_compress,snd_soc_core,snd_sof_utils,snd_hda_core,snd_sof_pci_intel_skl,snd_pcm_dmaengine
+intel_uncore          258048  0
+sparse_keymap          12288  1 thinkpad_acpi
+cec                    69632  2 drm_display_helper,i915
+libata                462848  2 libahci,ahci
+psmouse               217088  0
+ucsi_acpi              12288  0
+i2c_i801               36864  0
+snd_timer              53248  1 snd_pcm
+platform_profile       12288  1 thinkpad_acpi
+e1000e                368640  0
+pcspkr                 12288  0
+typec_ucsi             69632  1 ucsi_acpi
+rc_core                73728  1 cec
+ttm                   106496  1 i915
+typec                 114688  1 typec_ucsi
+i2c_smbus              16384  1 i2c_i801
+roles                  16384  2 typec_ucsi,intel_xhci_usb_role_switch
+mei_me                 57344  3
+snd                   151552  13 snd_ctl_led,snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hwdep,snd_hda_intel,snd_hda_codec,snd_hda_codec_realtek,snd_sof,snd_timer,snd_compress,thinkpad_acpi,snd_soc_core,snd_pcm
+ac                     16384  0
+battery                28672  1 thinkpad_acpi
+xhci_pci               24576  0
+drm_kms_helper        253952  2 drm_display_helper,i915
+cfg80211             1404928  1 iwlwifi
+scsi_mod              327680  5 sd_mod,usb_storage,uas,libata,sg
+xhci_hcd              364544  1 xhci_pci
+mei                   188416  7 mei_wdt,mei_hdcp,mei_pxp,mei_me
+drm                   774144  7 drm_kms_helper,drm_display_helper,drm_buddy,thinkpad_acpi,i915,ttm
+acpi_pad              184320  0
+button                 24576  0
+soundcore              16384  2 snd_ctl_led,snd
+scsi_common            16384  6 scsi_mod,sd_mod,usb_storage,uas,libata,sg
+usbcore               409600  7 xhci_hcd,btmtk,usb_storage,uvcvideo,btusb,xhci_pci,uas
+i2c_algo_bit           16384  1 i915
+video                  81920  2 thinkpad_acpi,i915
+intel_pch_thermal      16384  0
+wmi                    28672  4 video,intel_wmi_thunderbolt,wmi_bmof,think_lmi
+rfkill                 40960  4 bluetooth,thinkpad_acpi,cfg80211
+usb_common             16384  4 xhci_hcd,usbcore,uvcvideo,typec_ucsi
+evdev                  28672  0
+serio_raw              16384  0
+dm_mod                221184  0
+loop                   45056  0
+efi_pstore             12288  0
+configfs               69632  1
+nfnetlink              20480  1
+efivarfs               28672  1
+ip_tables              28672  0
+x_tables               53248  1 ip_tables
+autofs4                57344  2
+aesni_intel           122880  0
+gf128mul               16384  1 aesni_intel
+crypto_simd            16384  1 aesni_intel
+cryptd                 28672  2 crypto_simd,ghash_clmulni_intel
