@@ -34,8 +34,11 @@ initramfs/modules/lib/modules:
 initramfs/inner_init: inner_init
 	cp -a $^ $@
 
+initramfs/image_setup: image_setup
+	cp -a $^ $@
+
 # create cpio archive
-initramfs.cpio.gz: initramfs/bin/busybox initramfs/modules/lib/modules initramfs/alpine_root.tar.gz initramfs/init initramfs/inner_init
+initramfs.cpio.gz: initramfs/bin/busybox initramfs/modules/lib/modules initramfs/alpine_root.tar.gz initramfs/init initramfs/inner_init initramfs/image_setup
 	find initramfs/lib/modules -name '*.ko.zst' -exec zstd -f -d --rm '{}' \+
 	cd initramfs/; find . -print0 | cpio --null -ov --format=newc 2> /dev/null | pigz -9 > ../$@
 	ls -lh $@

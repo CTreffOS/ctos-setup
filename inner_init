@@ -1,52 +1,10 @@
 #!/bin/bash
 
-echo "run depmod"
-depmod -a
-
-echo "load modules"
-sh /lib/modules/$(uname -r)/modules_load.sh
-
 echo "start dhcpcd"
 dhcpcd &
 
 sleep 1
 
-for part in $(cat /proc/cmdline); do
-    if [[ "$part" == IMAGE_URL=* ]]; then
-        eval "$part"
-        break
-    fi
-done
+./image_setup
 
-echo "Image url: $IMAGE_URL"
-
-export IMAGE_URL
-
-block_devices=$(lsblk /dev/sd* /dev/vd* /dev/nv* -o NAME,SIZE,TYPE,SUBSYSTEMS | grep -v -e :usb: -e NAME | grep -e disk | cut -d " " -f 1)
-block_devices_count=$(echo "$block_devices" | wc -l)
-if [ "$block_devices_count" -ne 1 ] || [ "$block_devices" == "" ]; then
-    echo "could not find specific block device"
-    lsblk
-    read -p "enter block device: " block_devices
-fi
-block_device="/dev/$block_devices"
-
-lsblk "$block_device"
-read -p "overwrite block device $block_device [y/N]? " dl
-
-if [ "${dl:1}" == y ] || [ "${dl:1}" == Y ]; then
-    echo "downloading image"
-    curl -v "$IMAGE_URL" | dd "of=$block_device"
-
-    # wipe salt keys
-
-    # wipe machine_id
-
-    # set hostname
-
-    # grow-part
-
-fi
-
-echo "done"
 /bin/bash
