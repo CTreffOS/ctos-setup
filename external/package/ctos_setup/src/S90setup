@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Hello!
+# CTOS setup
 #
 
 case "$1" in
