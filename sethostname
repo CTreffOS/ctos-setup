@@ -1,0 +1,45 @@
+#!/bin/bash
+
+function lookup() {
+    # $1: mac address
+    # returns mac address if found or nothing
+
+    case "${1,,}" in
+
+    esac
+}
+
+function getMacs() {
+    # no args, returns list of macs
+    ip link show | awk '/link\/ether/ { print $2 }'
+}
+
+function findHostname() {
+    # look for hostname by mac address
+    suggestedHostname=""
+    getMacs | while read line; do
+
+        suggestedHostname=$(lookup "${line}")
+        if [ -n "${suggestedHostname}" ]; then
+            echo "${suggestedHostname}"
+            return 0
+        fi
+    done
+}
+
+function askHostname() {
+    takenHostname=$(findHostname)
+
+    if [ -z "${takenHostname}" ]; then
+        while [ -z "${takenHostname}" ]; do
+            read -p "Hostname: " takenHostname
+        done
+    else
+        read -p "Hostname [${takenHostname}]: " ownHostname
+        if [ -n "${ownHostname}" ]; then
+            takenHostname="${ownHostname}"
+        fi
+    fi
+
+    echo "taken hostanme: ${takenHostname}"
+}

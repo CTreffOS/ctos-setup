@@ -37,7 +37,7 @@ mount --bind /proc /alpine/proc
 # mount --bind /lib/modules/ /alpine/lib/modules
 
 mv inner_init /alpine/init
-mv image_setup /alpine/
+mv image_setup sethostname /alpine/
 
 /bin/sh
 
