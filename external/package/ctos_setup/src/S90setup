@@ -6,13 +6,13 @@
 case "$1" in
   start)
     echo "Starting setup..."
-    /bin/setsid /bin/cttyhack /usr/bin/setup.sh # https://www.busybox.net/FAQ.html#job_control
+    /bin/setsid /bin/cttyhack /usr/bin/image_setup # https://www.busybox.net/FAQ.html#job_control
     if [ $? -eq 0 ]; then
       # be default we are done here
       poweroff
     else
-      echo "Unclean return code! Cooldown..."
-      sleep 10
+      echo "Something went wrong! Dropping into a shell..."
+      /bin/setsid /bin/cttyhack /bin/sh
       echo "Rebooting..."
       reboot
     fi

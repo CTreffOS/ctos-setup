@@ -64,7 +64,7 @@ if [ "${dl:0:1}" == y ] || [ "${dl:0:1}" == Y ]; then
 
     # nvme adjust
     block_device_prefix="${block_device}"
-    if [[ "${block_device}" == /dev/nvme* ]]; then
+    if [[ "${block_device}" != "${block_device/\/dev\/nvme/}" ]]; then
         block_device_prefix="${block_device}p"
     fi
 
@@ -99,7 +99,7 @@ if [ "${dl:0:1}" == y ] || [ "${dl:0:1}" == Y ]; then
     echo "uninitialized" > "${rootPart}/etc/machine-id"
 
     # set hostname
-    source sethostname
+    source /usr/share/sethostname
     askHostname
     echo "${takenHostname}" > "${rootPart}/etc/hostname"
     # echo "${takenHostname}" > "${rootPart}/etc/salt/minion_id"
