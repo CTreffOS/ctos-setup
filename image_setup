@@ -1,0 +1,119 @@
+#!/bin/bash
+
+set -e
+
+for part in $(cat /proc/cmdline); do
+    if [[ "$part" == IMAGE_URL=* ]]; then
+        eval "$part"
+        break
+    fi
+done
+
+echo "Image url: $IMAGE_URL"
+
+block_devices=$(lsblk /dev/sd* /dev/vd* /dev/nv* -o NAME,SIZE,TYPE,SUBSYSTEMS | grep -v -e :usb: -e NAME | grep -e disk | cut -d " " -f 1)
+block_devices_count=$(echo "$block_devices" | wc -l)
+if [ "$block_devices_count" -ne 1 ] || [ "$block_devices" == "" ]; then
+    echo "could not find specific block device"
+    lsblk
+    read -p "enter block device: " block_devices
+fi
+block_device="/dev/$block_devices"
+
+lsblk "${block_device}"
+read -p "overwrite block device ${block_device} [y/N]? " dl
+
+if [ "${dl:0:1}" == y ] || [ "${dl:0:1}" == Y ]; then
+    echo "downloading image"
+
+    decode="cat -"
+
+    case "${IMAGE_URL}" in
+        *.gz)
+            decode="gzip -d"
+        ;;
+        *.zst | *.zstd)
+            decode="zstd -cd"
+        ;;
+        *.raw | *.img)
+            decode="cat -"
+        ;;
+        *)
+            echo >&2 "Unsuported image type: ${IMAGE_URL}"
+            /bin/bash
+            exit 0
+        ;;
+    esac
+
+    while ! curl --max-time 0.5 -sL "${IMAGE_URL}" --head > /dev/null; do
+        echo "waiting for image to be available..."
+        sleep 1
+    done
+
+    # get image size
+    expectedSize=$(curl --max-time 0.5 -sL "${IMAGE_URL}" --head | grep -i Content-Length | cut -d " " -f 2 | tr -d "\r")
+
+    # get image
+    curl -sL "${IMAGE_URL}" | pv --progress --eta -s $expectedSize | $decode | dd "of=${block_device}"
+
+    # re-detect the part table
+    partprobe "${block_device}"
+
+    # grow gpt definition
+    echo w | fdisk "${block_device}"
+
+    # nvme adjust
+    block_device_prefix="${block_device}"
+    if [[ "${block_device}" == /dev/nvme* ]]; then
+        block_device_prefix="${block_device}p"
+    fi
+
+    # mount targets; trim; find root partition
+    rootPart=""
+    maxPartNum="1"  # start with 1, as 0 does not exist
+    while test -b "${block_device_prefix}${maxPartNum}"; do
+        mkdir -p "/mnt${maxPartNum}"
+        if mount "${block_device_prefix}${maxPartNum}" "/mnt${maxPartNum}" || true; then
+            fstrim -v "/mnt${maxPartNum}" || true
+
+             if [ -f "/mnt${maxPartNum}/etc/os-release" ]; then
+                rootPart="/mnt${maxPartNum}"
+                break
+            fi
+        fi
+        maxPartNum=$((maxPartNum + 1))
+    done
+
+    if [ "${rootPart}" == "" ]; then
+        echo "could not find root partition"
+        exit 1
+    fi
+
+    echo "using root partition: ${rootPart}"
+
+    # wipe salt keys
+    # wipe ssh keys
+    rm -rf "${rootPart}/etc/salt/pki" "${rootPart}/etc/ssh" || true
+
+    # wipe machine_id
+    echo "uninitialized" > "${rootPart}/etc/machine-id"
+
+    # set hostname
+    source sethostname
+    askHostname
+    echo "${takenHostname}" > "${rootPart}/etc/hostname"
+    # echo "${takenHostname}" > "${rootPart}/etc/salt/minion_id"
+
+    # unmount all
+    for part in $(seq 1 $maxPartNum); do
+        umount "/mnt${part}" || true
+    done
+
+    printf "\n\n\033[92minstall done\033[0m\n\n\n"
+
+    exit 0
+else
+    echo "use choose no: $dl"
+fi
+
+exit 1

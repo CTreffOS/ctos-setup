@@ -1,0 +1,44 @@
+#!/bin/sh
+
+mkdir -p /alpine /dev /proc /sys
+
+mount -t sysfs none /sys
+mount -t tmpfs none /dev
+mount -t proc none /proc
+
+# extract alpine
+mount -t tmpfs tmpfs /alpine
+tar -C alpine -xf alpine_root.tar.gz
+rm alpine_root.tar.gz
+
+echo "load modules"
+sh /lib/modules/$(uname -r)/modules_load.sh
+
+sleep 10
+
+sh /lib/modules/$(uname -r)/modules_load.sh
+
+# mdev daemon
+mdev -d
+
+# trigger mdev on change
+echo /sbin/mdev > /proc/sys/kernel/hotplug
+
+# populate /dev initially
+mdev -s
+
+# mount important stuff for alpine
+mount --bind /sys /alpine/sys
+mount --bind /dev /alpine/dev
+mount --bind /proc /alpine/proc
+
+# mount module folder
+# mkdir -p /alpine/lib/modules
+# mount --bind /lib/modules/ /alpine/lib/modules
+
+mv inner_init /alpine/init
+mv image_setup sethostname /alpine/
+
+/bin/sh
+
+exec chroot /alpine /init

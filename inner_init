@@ -1,0 +1,10 @@
+#!/bin/bash
+
+echo "start dhcpcd"
+dhcpcd &
+
+sleep 1
+
+./image_setup
+
+/bin/bash
