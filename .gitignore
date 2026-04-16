@@ -1,7 +1,0 @@
-modules
-initramfs
-kernel
-*.tar
-*.gz
-linux-image-*
-linux-modules-*
